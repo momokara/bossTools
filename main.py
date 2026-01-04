@@ -12,7 +12,8 @@ from rich.table import Table
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
 from config.settings import settings
-from agents.browser_agent import BrowserAgent
+# 使用官方 Stagehand SDK
+from agents.stagehand_browser_agent import StagehandBrowserAgent as BrowserAgent
 from agents.llm_agent import LLMAgent
 from modules.login import BossLogin
 from modules.resume_search import ResumeSearch
@@ -96,16 +97,25 @@ async def run_search_agent(
             
             task1 = progress.add_task("🔧 初始化浏览器...", total=None)
             llm = LLMAgent()
-            browser = BrowserAgent(llm_agent=llm)
+            # 使用官方 Stagehand SDK（不再需要传递 llm_agent）
+            browser = BrowserAgent(env="LOCAL")  # 或使用 "BROWSERBASE" 使用云端浏览器
             await browser.start()
             progress.update(task1, completed=True)
             
-            task2 = progress.add_task("🔐 登录 Boss直聘...", total=None)
+            task2 = progress.add_task("🔐 检查登录状态...", total=None)
             login = BossLogin(browser)
-            login_success = await login.login()
+            
+            # 先导航到首页检查登录状态
+            await browser.navigate(settings.boss_base_url)
+            await asyncio.sleep(2)
+            
+            # 确保已登录（如果未登录会自动跳转并等待）
+            login_success = await login.ensure_logged_in()
             if not login_success:
-                console.print("[bold red]❌ 登录失败，程序退出[/bold red]")
+                console.print("[bold red]❌ 登录失败或超时，程序退出[/bold red]")
+                console.print("[yellow]提示：请手动完成登录后重新运行程序[/yellow]")
                 return
+            
             progress.update(task2, completed=True)
             
             task3 = progress.add_task("🧠 分析搜索意图...", total=None)

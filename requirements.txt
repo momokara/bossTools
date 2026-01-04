@@ -1,9 +1,12 @@
 # 浏览器自动化
-stagehand>=1.0.0
+# 官方 Stagehand Python SDK
+stagehand>=0.5.0
 playwright>=1.40.0
 
 # HTTP 客户端
 httpx>=0.25.0
+# OpenAI SDK（用于 LLM 调用，更稳定）
+openai>=1.0.0
 
 # 环境变量管理
 python-dotenv>=1.0.0
@@ -21,4 +24,10 @@ loguru>=0.7.0
 # CLI 美化
 rich>=13.7.0
 click>=8.1.7
+
+# Web 界面
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+jinja2>=3.1.2
+python-multipart>=0.0.6
 

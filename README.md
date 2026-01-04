@@ -9,23 +9,52 @@
 - 📊 **多格式导出**：支持 JSON 和 CSV 格式导出
 - 🎨 **美化界面**：使用 Rich 库提供美观的命令行界面
 - 🧠 **AI 驱动**：集成硅基流动 DeepSeek-V3.2 模型进行意图理解
-- 🌐 **浏览器自动化**：基于 Playwright 和 Stagehand 风格的自然语言操作
+- 🌐 **浏览器自动化**：基于 Playwright，实现 Stagehand 风格的自然语言操作（act/extract/observe），支持自定义实现或官方 Stagehand SDK
 
 ## 📋 系统要求
 
 - Python 3.8+
 - 已安装 Playwright 浏览器（程序会自动安装）
+- 可选：Anaconda 或 Miniconda（推荐使用 conda 环境）
 
 ## 🚀 快速开始
 
-### 1. 安装依赖
+### 方式一：使用 Conda 环境（推荐）
+
+#### 1. 自动安装 Conda 环境
+
+```bash
+# 运行自动安装脚本（默认环境名: webtools）
+./setup_conda.sh
+```
+
+脚本会自动：
+- 创建名为 `webtools` 的 conda 环境
+- 安装 Python 3.10
+- 安装所有项目依赖
+- 安装 Playwright 浏览器
+
+#### 2. 使用 Conda 环境运行
+
+```bash
+# 方式 1: 使用快速启动脚本（推荐）
+./run_conda.sh -q "找北京的Python开发工程师岗位"
+
+# 方式 2: 手动激活环境
+./activate_conda.sh
+python main.py -q "找北京的Python开发工程师岗位"
+```
+
+### 方式二：使用系统 Python
+
+#### 1. 安装依赖
 
 ```bash
 pip install -r requirements.txt
 playwright install chromium
 ```
 
-### 2. 配置环境变量
+#### 2. 配置环境变量
 
 复制环境变量模板文件：
 
@@ -48,6 +77,12 @@ BOSS_PASSWORD=your_password_here
 
 ### 3. 运行程序
 
+**使用 Conda 环境（推荐）：**
+```bash
+./run_conda.sh -q "找北京的Python开发工程师岗位，月薪2万以上" -t job
+```
+
+**使用系统 Python：**
 ```bash
 python main.py
 ```
@@ -128,11 +163,13 @@ Options:
 ## 🔧 技术栈
 
 - **浏览器自动化**：Playwright
-- **自然语言操作**：Stagehand 风格的 act/extract/observe
+- **自然语言操作**：Stagehand 风格的 act/extract/observe（自定义实现，也可使用官方 Stagehand SDK）
 - **LLM 集成**：硅基流动 API（DeepSeek-V3.2）
 - **CLI 美化**：Rich + Click
 - **数据处理**：Pandas
 - **配置管理**：Pydantic + python-dotenv
+
+> 💡 **关于 Stagehand**：本项目实现了 Stagehand 风格的自然语言操作。如需了解如何使用官方 Stagehand Python SDK，请参阅 [STAGEHAND_INTEGRATION.md](STAGEHAND_INTEGRATION.md)
 
 ## 📝 注意事项
 

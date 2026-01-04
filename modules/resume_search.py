@@ -2,7 +2,7 @@
 import asyncio
 from typing import List, Dict, Any, Optional
 from loguru import logger
-from agents.browser_agent import BrowserAgent
+from agents import BrowserAgent
 from agents.llm_agent import LLMAgent
 from utils.nlp_parser import SearchParams
 from config.settings import settings
