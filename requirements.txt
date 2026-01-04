@@ -1,0 +1,24 @@
+# 浏览器自动化
+stagehand>=1.0.0
+playwright>=1.40.0
+
+# HTTP 客户端
+httpx>=0.25.0
+
+# 环境变量管理
+python-dotenv>=1.0.0
+
+# 数据验证
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# CSV 导出
+pandas>=2.1.0
+
+# 日志和工具
+loguru>=0.7.0
+
+# CLI 美化
+rich>=13.7.0
+click>=8.1.7
+
